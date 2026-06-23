@@ -1,6 +1,8 @@
 # Student-Depression-Project
 Final project for Introduction to Data Analysis - Student Depression Dataset
 
+Team names - Guy, Alon, Iman and Jascala. (number 13)
+
 1. Download the dataset from Kaggle.
 2. Place the CSV file inside a folder named data.
 3. The expected file path is:
