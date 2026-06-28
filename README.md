@@ -41,7 +41,11 @@ The main variables used in the analysis are:
 
 ## How to Reproduce the Analysis
 
-1. Download the dataset from Kaggle:
+1. Download the dataset from the shared data folder:
+
+   [Google Drive Data Folder](https://drive.google.com/drive/folders/1vY36i0BEcHXSpG9RSFSpsQ1FxrMsUrNM?usp=drive_link)
+
+   The original dataset is also available on Kaggle:
 
    [Student Depression Dataset](https://www.kaggle.com/datasets/hopesb/student-depression-dataset)
 
@@ -77,6 +81,7 @@ The main variables used in the analysis are:
    `Ctrl + P` → `Save as PDF`
 
    When saving as PDF, make sure to disable **Headers and footers**.
+
 
 ## Notes on Reproducibility
 
