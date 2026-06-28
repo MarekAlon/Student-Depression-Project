@@ -74,14 +74,6 @@ The main variables used in the analysis are:
    ))
    ```
 
-7. Run the file or click **Knit** in RStudio to generate the HTML report.
-
-8. To create a PDF version, open the generated HTML file in a browser and use:
-
-   `Ctrl + P` → `Save as PDF`
-
-   When saving as PDF, make sure to disable **Headers and footers**.
-
 
 ## Notes on Reproducibility
 
