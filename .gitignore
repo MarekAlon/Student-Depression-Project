@@ -1,0 +1,6 @@
+data/*.csv
+data/*.xlsx
+data/*.zip
+.Rhistory
+.RData
+.Rproj.user/
