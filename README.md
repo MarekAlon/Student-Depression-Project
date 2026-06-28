@@ -1,11 +1,73 @@
-# Student-Depression-Project
-Final project for Introduction to Data Analysis - Student Depression Dataset
+# Student Depression Project
 
-Team names - Guy, Alon, Iman and Jascala. (number 13)
+Final project for the course **Introduction to Data Analysis**.
+This project analyzes the **Student Depression Dataset** and examines academic, financial, lifestyle, and personal-background indicators associated with student depression.
 
-1. Download the dataset from Kaggle.
-2. Place the CSV file inside a folder named data.
-3. The expected file path is:
-   data/Student Depression Dataset.csv
-4. Open Final_Report_Team13.Rmd.
-5. Knit the file.
+## Team
+
+Team 13: Guy, Alon, Iman, Jascala
+
+## Research Question
+
+What are the strongest indicators of depression among university students in this dataset?
+
+Specifically, the project examines relationships between depression and variables such as academic pressure, financial stress, sleep duration, study satisfaction, work/study hours, dietary habits, and personal-background factors.
+
+## Repository Contents
+
+* `Final_Report_Team13.Rmd` — the main R Markdown file used to generate the final report.
+* `README.md` — instructions for reproducing the analysis.
+* `data/` — folder where the dataset should be placed locally. The dataset itself is not included in this repository.
+
+## Data
+
+The dataset is publicly available on Kaggle:
+
+[Student Depression Dataset](https://www.kaggle.com/datasets/hopesb/student-depression-dataset)
+
+The data file is not included in this GitHub repository, according to the project instructions.
+
+## How to Reproduce the Analysis
+
+1. Download the dataset from Kaggle:
+
+   [Student Depression Dataset](https://www.kaggle.com/datasets/hopesb/student-depression-dataset)
+
+2. Create a folder named `data` inside the project folder.
+
+3. Place the CSV file inside the `data` folder.
+
+4. Make sure the file path is exactly:
+
+   `data/Student Depression Dataset.csv`
+
+5. Open `Final_Report_Team13.Rmd` in RStudio.
+
+6. Install the required R packages if needed:
+
+   ```r
+   install.packages(c(
+     "tidyverse",
+     "randomForest",
+     "caret",
+     "knitr",
+     "scales",
+     "broom",
+     "gridExtra",
+     "ggplot2"
+   ))
+   ```
+
+7. Run the file or click **Knit** in RStudio to generate the HTML report.
+
+8. To create a PDF version, open the generated HTML file in a browser and use:
+
+   `Ctrl + P` → `Save as PDF`
+
+   When saving as PDF, make sure to disable **Headers and footers**.
+
+## Notes on Reproducibility
+
+The analysis uses a fixed random seed before splitting the data into training and test sets, so the results should be reproducible when the same dataset and package versions are used.
+
+Any part that is not reproducible depends only on the user manually downloading the dataset from Kaggle and placing it in the correct local folder.
