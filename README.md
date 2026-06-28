@@ -25,7 +25,19 @@ The dataset is publicly available on Kaggle:
 
 [Student Depression Dataset](https://www.kaggle.com/datasets/hopesb/student-depression-dataset)
 
-The data file is not included in this GitHub repository, according to the project instructions.
+## Main Variables
+
+The main variables used in the analysis are:
+
+- `Depression` — target variable indicating whether the student is classified as depressed.
+- `Academic Pressure` — ordinal variable measuring academic pressure.
+- `Financial Stress` — ordinal variable measuring financial stress.
+- `Sleep Duration` — categorical variable describing sleep duration.
+- `Dietary Habits` — categorical variable describing dietary habits.
+- `Study Satisfaction` — ordinal variable measuring satisfaction with studies.
+- `Work/Study Hours` — numeric variable describing daily work or study hours.
+- `CGPA` — numeric academic performance variable.
+- `Age`, `Gender`, and `Family History of Mental Illness` — personal-background variables.
 
 ## How to Reproduce the Analysis
 
