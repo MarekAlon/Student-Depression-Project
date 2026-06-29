@@ -192,7 +192,7 @@ Since the data is observational, our goal is to identify associations and meanin
 
 
 ## 2. Data Overview
-We used the Student Depression Dataset from Kaggle. The dataset contains survey responses from students enrolled in higher education institutions. After removing 3 observations with missing values in the Financial Stress variable, the final dataset contains 27,898 observations and 18 variables. The average age of the students is 25.8 years, and the depression rate in the dataset is 58.5%. The data was collected using self-reported surveys; therefore, it may not fully represent all university students around the world. Because of this, the results of this study should be interpreted as associations within this sample rather than universal conclusions for all students.For our analysis, we focused on four main groups of variables: 
+We used the Student Depression Dataset from Kaggle. The dataset contains survey responses from students enrolled in higher education institutions.The entities in our dataset are the individual university students. After removing 3 observations with missing values in the Financial Stress variable, the final dataset contains 27,898 observations and 18 variables. The average age of the students is 25.8 years, and the depression rate in the dataset is 58.5%. The data was collected using self-reported surveys; therefore, it may not fully represent all university students around the world. Because of this, the results of this study should be interpreted as associations within this sample rather than universal conclusions for all students.For our analysis, we focused on four main groups of variables: 
 
 | Feature family | Variables |
 |---|---|
