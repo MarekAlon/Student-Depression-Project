@@ -16,6 +16,17 @@ library(broom)
 library(gridExtra)
 library(grid)
 library(ggplot2)
+
+project_theme <- theme_minimal(base_size = 9) +
+  theme(
+    plot.title         = element_text(face = "bold", colour = "#1A2332", size = 9.5, hjust = 0.5),
+    plot.subtitle      = element_text(colour = "#555555", size = 7, hjust = 0.5),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor   = element_blank(),
+    axis.line          = element_line(colour = "#cccccc"),
+    axis.title         = element_text(colour = "#1A2332", size = 8),
+    axis.text          = element_text(colour = "#1A2332", size = 7.5)
+  )
 ```
 
 ```{r load-data}
@@ -129,6 +140,11 @@ a:hover {
   color: #0b3d66;
 }
 
+.page-break {
+  page-break-after: always;
+  break-after: page;
+}
+
 @media print {
   a {
     color: #1f4e79 !important;
@@ -182,17 +198,17 @@ Spring Semester, 2025–2026
 <div class="page-break"></div>
 
 ## 1. Introduction
-In recent years, mental health among university students has become a serious and important issue. Many students deal with academic stress, sleep problems, financial pressure, and personal challenges, all of which may affect their mental health and overall well-being. Depression is one of the major mental-health-related problems among university students, and it may be associated with their daily functioning, motivation, social life, and academic success.
+In recent years, mental health among university students has become a serious and important issue. Many students deal with academic stress, sleep problems, financial pressure, and personal challenges, all of which may affect their mental health and overall well being. Depression is one of the major mental health related problems among university students, and it may be associated with their daily functioning, motivation, social life, and academic success.
 Our research question is : What are the strongest indicators of depression among university students in this dataset?
-Specifically, we examine relationships between depression and variables such as academic pressure, sleep duration, study satisfaction, financial stress, study hours, dietary habits, and personal-background factors.This question is hard to answer because depression is usually related to several factors at the same time. Some predictors may also be correlated with each other which makes it harder to isolate and separate their individual associations with depression
+Specifically, we examine relationships between depression and variables such as academic pressure, sleep duration, study satisfaction, financial stress, study hours, dietary habits, and personal background factors.This question is hard to answer because depression is usually related to several factors at the same time. Some predictors may also be correlated with each other which makes it harder to isolate and separate their individual associations with depression
 
-Previous research shows that student depression is complex and connected to many types of factors. Mofatteh (2021) grouped risk factors for stress and depression among students into academic, lifestyle, social, financial, and psychological categories. Similarly, Al-Jayyousi et al. (2025) emphasized the importance of identifying factors associated with students’ mental well-being.Our project builds on this previous research in a practical data-analysis way. Instead of only showing that many factors may be related to depression, we compare several groups of variables together in the same dataset. This helps us examine which indicators appear stronger when academic, lifestyle, financial, and personal-background factors are considered at the same time.
-To answer the research question, we use the Student Depression Dataset from Kaggle and combine exploratory data analysis with classification models. We use logistic regression for interpretable associations and a tree-based model to compare feature importance. This allows us to examine which variables appear most consistently important when several academic, lifestyle, financial, and personal-background factors are considered together.
+Previous research shows that student depression is complex and connected to many types of factors. Mofatteh (2021) grouped risk factors for stress and depression among students into academic, lifestyle, social, financial, and psychological categories. Similarly, Al Jayyousi et al. (2025) emphasized the importance of identifying factors associated with students’ mental well being.Our project builds on this previous research in a practical data analysis way. Instead of only showing that many factors may be related to depression, we compare several groups of variables together in the same dataset. This helps us examine which indicators appear stronger when academic, lifestyle, financial, and personal background factors are considered at the same time.
+To answer the research question, we use the Student Depression Dataset from Kaggle and combine exploratory data analysis with classification models. We use logistic regression for interpretable associations and a tree based model to compare feature importance. This allows us to examine which variables appear most consistently important when several academic, lifestyle, financial, and personal background factors are considered together.
 Since the data is observational, our goal is to identify associations and meaningful patterns, not to prove causality.
 
 
 ## 2. Data Overview
-We used the Student Depression Dataset from Kaggle. The dataset contains survey responses from students enrolled in higher education institutions.The entities in our dataset are the individual university students. After removing 3 observations with missing values in the Financial Stress variable, the final dataset contains 27,898 observations and 18 variables. The average age of the students is 25.8 years, and the depression rate in the dataset is 58.5%. The data was collected using self-reported surveys; therefore, it may not fully represent all university students around the world. Because of this, the results of this study should be interpreted as associations within this sample rather than universal conclusions for all students.For our analysis, we focused on four main groups of variables: 
+We used the Student Depression Dataset from Kaggle. The dataset contains survey responses from students enrolled in higher education institutions.The entities in our dataset are the individual university students. After removing 3 observations with missing values in the Financial Stress variable, the final dataset contains 27,898 observations and 18 variables. The average age of the students is 25.8 years, and the depression rate in the dataset is 58.5%. The data was collected using self reported surveys; therefore, it may not fully represent all university students around the world. Because of this, the results of this study should be interpreted as associations within this sample rather than universal conclusions for all students.For our analysis, we focused on four main groups of variables: 
 
 | Feature family | Variables |
 |---|---|
@@ -374,87 +390,67 @@ rf_r2  <- calc_pseudo_r2(rf_probs, actual, rf_k)
 ```
 
 ### 3.1 Exploratory Data Analysis 
-As a first step, we performed exploratory data analysis (EDA) to better understand the relationships between the variables and identify patterns related to depression.To answer the research question, we combined exploratory data analysis with predictive modeling. Since Depression is a binary variable (“Yes” / “No”), we treated the task as a classification problem.The dataset was only mildly imbalanced:students were classified as depressed (58.5%) and non-depressed (41.5%). Because of this, we did not rely only on accuracy, and also used AUC, recall, precision and F1-score.
-During the exploration stage, we discovered that Depression rates increased strongly with academic pressure, rising from about 19% at pressure level 1 to about 86% at pressure level 5. Financial stress showed a similar pattern, with higher stress levels associated with substantially higher depression rates.
-Lifestyle factors also showed differences, with shorter sleep and unhealthy dietary habits linked to higher depression rates.
-These exploratory results support that depression is associated with multiple factors, including academic, financial, and lifestyle variables.
+As a first step, we performed exploratory data analysis (EDA) to better understand the relationships between the variables and identify patterns related to depression.To answer the research question, we combined exploratory data analysis with predictive modeling.Given the mild class imbalance (58.5% depressed), we treated this as a classification problem and evaluated performance using AUC, recall, precision, and F1 score rather than accuracy alone.
+Exploration revealed that depression rates increased sharply with academic pressure (rising from 19% to 86%) and financial stress. Lifestyle factors—specifically shorter sleep duration and unhealthy dietary habits—were also linked to higher depression rates. Additionally, analysis of the interaction between age and academic performance reveals that younger age and lower academic standing (CGPA) are associated with significantly higher rates of depression. We categorized age groups to reflect distinct stages of the academic journey, from the start of studies to career transitions. These exploratory results confirm that depression is associated with a complex combination of academic, financial, and lifestyle factors.
 
-```{r 3.1-graphs, fig.width=15, fig.height=4.2, out.width='100%', fig.align='center'}
+```{r 3.1-graphs, fig.width=15, fig.height=4.5, out.width='100%', fig.align='center', echo=FALSE, warning=FALSE, message=FALSE}
 
-project_theme <- theme_minimal(base_size = 9) +
-  theme(
-    plot.title         = element_text(face = "bold", colour = "#1A2332", size = 9.5, hjust = 0.5),
-    plot.subtitle      = element_text(colour = "#555555", size = 7, hjust = 0.5),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor   = element_blank(),
-    axis.line          = element_line(colour = "#cccccc"),
-    axis.title         = element_text(colour = "#1A2332", size = 8),
-    axis.text          = element_text(colour = "#1A2332", size = 7.5)
-  )
 class_counts <- students |>
   count(Depression) |>
-  mutate(
-    pct   = round(n / sum(n) * 100, 1),
-    label = paste0(format(n, big.mark = ","), "\n(", pct, "%)")
-  )
-fig_balance <- ggplot(class_counts,
-                      aes(x = Depression, y = n, fill = Depression)) +
+  mutate(pct = round(n / sum(n) * 100, 1),
+         label = paste0(format(n, big.mark = ","), "\n(", pct, "%)"))
+
+fig_balance <- ggplot(class_counts, aes(x = Depression, y = n, fill = Depression)) +
   geom_col(width = 0.5, alpha = 0.88) +
-  geom_text(aes(label = label),
-            vjust = -0.3, size = 2.6, fontface = "bold", colour = "#1A2332") +
+  geom_text(aes(label = label), vjust = -0.3, size = 2.6, fontface = "bold", colour = "#1A2332") +
   scale_fill_manual(values = c("No" = "#E8834E", "Yes" = "#2C5F8A")) +
-  scale_y_continuous(labels = comma,
-                     limits = c(0, max(class_counts$n) * 1.18)) +
+  scale_y_continuous(labels = comma, limits = c(0, max(class_counts$n) * 1.18)) +
   scale_x_discrete(labels = c("No" = "No Depression", "Yes" = "Depression")) +
-  labs(
-    title    = "Class Balance — Depression vs No Depression",
-    subtitle = "Slightly imbalanced; this is why we report AUC and F1, not just Accuracy",
-    x = NULL, y = "Number of Students"
-  ) +
-  project_theme +
-  theme(legend.position = "none", aspect.ratio = 1)
+  labs(title = "Class Balance", x = NULL, y = "Number of Students") +
+  project_theme + theme(legend.position = "none", aspect.ratio = 1)
 
-ap_plot_data <- students |>
+stress_data <- students |>
   filter(Academic_Pressure != 0) |>
-  group_by(Academic_Pressure) |>
+  select(Academic_Pressure, Financial_Stress, Depression) |>
+  pivot_longer(cols = c(Academic_Pressure, Financial_Stress), 
+               names_to = "Stress_Type", values_to = "Level") |>
+  group_by(Stress_Type, Level) |>
   summarise(dep_rate = mean(Depression == "Yes") * 100, .groups = "drop")
-fig_ap <- ggplot(ap_plot_data, aes(x = Academic_Pressure, y = dep_rate)) +
-  geom_col(fill = "#2C5F8A", alpha = 0.85, width = 0.7) +
-  geom_text(aes(label = paste0(round(dep_rate), "%")),
-            vjust = -0.4, size = 2.4, colour = "#1A2332", fontface = "bold") +
-  scale_y_continuous(labels = percent_format(scale = 1), limits = c(0, 105)) +
-  labs(
-    title    = "Depression Rate by Academic Pressure",
-    subtitle = "Higher academic pressure is strongly linked to depression",
-    x = "Academic Pressure Level (1 = lowest, 5 = highest)",
-    y = "Depression Rate (%)"
-  ) +
-  project_theme +
-  theme(aspect.ratio = 1)
 
-fs_plot_data <- students |>
-  group_by(Financial_Stress) |>
-  summarise(dep_rate = mean(Depression == "Yes") * 100, .groups = "drop")
-fig_fs <- ggplot(fs_plot_data, aes(x = Financial_Stress, y = dep_rate)) +
-  geom_col(fill = "#E8834E", alpha = 0.85, width = 0.7) +
-  geom_text(aes(label = paste0(round(dep_rate), "%")),
-            vjust = -0.4, size = 2.4, colour = "#1A2332", fontface = "bold") +
+fig_stress_combined <- ggplot(stress_data, aes(x = factor(Level), y = dep_rate, fill = Stress_Type)) +
+  geom_col(position = "dodge", alpha = 0.85, width = 0.7) +
+  geom_text(aes(label = round(dep_rate)), position = position_dodge(width = 0.7), 
+            vjust = -0.5, size = 2.8, fontface = "bold", colour = "#1A2332") +
+  scale_fill_manual(values = c("Academic_Pressure" = "#2C5F8A", "Financial_Stress" = "#E8834E"),
+                    labels = c("Academic Pressure", "Financial Stress")) +
   scale_y_continuous(labels = percent_format(scale = 1), limits = c(0, 105)) +
-  labs(
-    title    = "Depression Rate by Financial Stress",
-    subtitle = "Higher financial stress is strongly associated with depression",
-    x = "Financial Stress Level (1 = lowest, 5 = highest)",
-    y = "Depression Rate (%)"
-  ) +
-  project_theme +
-  theme(aspect.ratio = 1)
-grid.arrange(fig_balance, fig_ap, fig_fs, ncol = 3)
+  labs(title = "Depression Rate by Stress Sources",
+       subtitle = "Comparing Academic vs. Financial pressure impacts",
+       x = "Stress Level (1 = lowest, 5 = highest)", y = "Depression Rate (%)", fill = NULL) +
+  project_theme + theme(legend.position = "top")
+
+age_cgpa_data <- students |>
+  mutate(Age_Group = cut(Age, breaks = c(18, 22, 26, 30, 35, 100), include.lowest = TRUE),
+         CGPA_Group = cut(CGPA, breaks = 4, labels = c("Low", "Mid-Low", "Mid-High", "High"))) |>
+  group_by(Age_Group, CGPA_Group) |>
+  summarise(dep_rate = mean(Depression == "Yes") * 100, .groups = "drop")
+
+fig_age_cgpa <- ggplot(age_cgpa_data, aes(x = Age_Group, y = CGPA_Group, fill = dep_rate)) +
+  geom_tile(colour = "white") +
+  scale_fill_gradient(low = "#A8D5BC", high = "#2C5F8A") +
+  labs(title = "Depression Rate by Age & CGPA",
+       subtitle = "Heatmap showing interaction of age and academic performance",
+       x = "Age Group", y = "CGPA Level", fill = "Dep Rate (%)") +
+  project_theme + theme(legend.position = "right")
+
+
+grid.arrange(fig_balance, fig_stress_combined, fig_age_cgpa, ncol = 3, widths = c(0.8, 1.1, 1.1))
 ```
 
 ### 3.2 Statistical Modeling 
-After the exploratory analysis, we trained two classification models: Logistic Regression and Random Forest. Logistic Regression was chosen because it is interpretable and allows us to examine the direction and relative strength of the relationship between each predictor and depression. Random Forest was chosen because it can capture non-linear patterns and interactions between variables, and it provides a feature-importance ranking.
-The models were trained using an 80/20 random train-test split and used a fixed random seed before splitting the data. This is important because the train-test split is random, so without setting a seed, the split could change every time the code is run.Model performance was evaluated using AUC and accuracy,recall,F1,precision
-Both models performed well , Logistic Regression performed slightly better overall, with an AUC of 0.858 and accuracy of 0.783 while Random Forest was very close, with an AUC of 0.842 and accuracy of 0.771 The ROC curves also showed strong performance, with both models having AUC values above 0.84
+After the exploratory analysis, we trained two classification models: Logistic Regression and Random Forest. Logistic Regression was chosen because it is interpretable and allows us to examine the direction and relative strength of the relationship between each predictor and depression. Random Forest was chosen because it can capture non linear patterns and interactions between variables, and it provides a feature importance ranking.
+The models were trained using an 80/20 random train-test split with a fixed random seed. This is important because the train-test split is random, so without setting a seed, the split could change every time the code is run. Model performance was evaluated using AUC, accuracy, recall, F1-score, and precision.
+Both models performed well. Logistic Regression performed slightly better overall, with an AUC of 0.858 and accuracy of 0.783, while Random Forest was very close, with an AUC of 0.842 and accuracy of 0.771. The ROC curves also showed strong performance, with both models having AUC values above 0.84.
 
 ```{r 3.2-graphs, fig.width=18, fig.height=4.2, out.width='100%', fig.align='center'}
 
@@ -610,13 +606,15 @@ grid.arrange(fig_lr_cm, fig_rf_cm, fig_roc, tbl_final,
 
 
 ### 3.3 Key Findings 
-The model interpretation supported the EDA results. In both Logistic Regression and Random Forest, the most important predictors were suicidal thoughts, academic pressure, financial stress, and study hours. Since suicidal thoughts are closely related to the depression label, we interpret this variable carefully and focus mainly on the broader student-life factors.
-Academic pressure(23.5%) and financial stress(11.8%) were the strongest consistent predictors. They appeared clearly in the EDA and were also ranked highly by both models. This makes the result well-supported by the data, other variables had smaller effects.
-Study satisfaction, dietary habits, sleep duration, and age were negatively associated with depression, meaning higher satisfaction, healthier habits, longer sleep, and older age were linked to lower predicted depression risk.
-Overall, the analysis shows that academic pressure and financial stress are the strongest student-life indicators of depression in this dataset, while lifestyle factors also contribute but with smaller effects.
+The model interpretation supported the EDA results. With a substantial dataset of nearly 28,000 observations, our statistical tests possess exceptionally high power, resulting in all evaluated features being statistically significant $(p < 0.05)$. Consequently, while this confirms that the observed relationships are not due to random chance, it is not a sufficient metric for feature prioritization. Instead, we focused our analysis on the magnitude of the effect sizes specifically the standardized coefficients and Gini importance to identify the most impactful predictors.
+Excluding suicidal thoughts (which are inherently tied to the depression label itself), both models consistently identified academic pressure as the strongest predictor of depression. However, they highlighted different secondary risk factors: Random Forest ranked academic performance (CGPA) as the second most important feature (12.7%), whereas Logistic Regression identified financial stress as the second strongest risk factor,These factors appeared clearly in the EDA, making the results well supported by the data.
+Conversely, the Logistic Regression model showed that older age, healthier dietary habits, study satisfaction, and longer sleep duration acted as protective factors, reducing the predicted risk of depression.
+
+Furthermore, the "Overall Models Significance" chart validates the robustness of our entire methodology. By visualizing the $-log_{10}(p\text{-value})$, the graph clearly demonstrates that both the Logistic Regression and Random Forest models capture true underlying patterns and perform significantly better than a random baseline ($p \ll 0.001$). 
+Overall, the analysis shows that academic pressure, financial stress and academic performance are the strongest student life indicators of depression in this dataset, while lifestyle factors also contribute but with smaller effects.
 
 
-```{r 3.3-graphs, fig.width=13, fig.height=4.5, out.width='100%', fig.align='center'}
+```{r 3.3-graphs, fig.width=18, fig.height=4.8, out.width='100%', fig.align='center', echo=FALSE, warning=FALSE, message=FALSE}
 
 sleep_levels <- c("Less than 5 hours", "5-6 hours", "7-8 hours", "More than 8 hours")
 diet_levels  <- c("Unhealthy", "Moderate", "Healthy")
@@ -628,6 +626,7 @@ FEAT_LABELS <- c(
 FEATURES <- c("academic_pressure", "financial_stress", "sleep_num",
               "study_satisfaction", "work_study_hours", "diet_num",
               "suicidal", "family_history", "cgpa", "age")
+
 students_model <- students |>
   mutate(
     suicidal       = as.integer(`Have you ever had suicidal thoughts ?` == "Yes"),
@@ -646,28 +645,37 @@ students_model <- students |>
     Depression, dep_binary
   ) |>
   drop_na()
+
 preproc <- preProcess(students_model[, FEATURES], method = c("center", "scale"))
 sc      <- as.data.frame(predict(preproc, students_model[, FEATURES]))
 sc$dep_binary <- students_model$dep_binary
+
 lr_fit  <- glm(dep_binary ~ ., data = sc, family = binomial)
 lr_coef <- coef(lr_fit)[-1]
+lr_pvals <- summary(lr_fit)$coefficients[-1, 4] 
 names(lr_coef) <- FEAT_LABELS
+names(lr_pvals) <- FEAT_LABELS
+
 coef_df <- data.frame(
   Feature   = factor(FEAT_LABELS, levels = FEAT_LABELS[order(lr_coef)]),
   Coef      = as.numeric(lr_coef),
+  P_Value   = as.numeric(lr_pvals),
   Direction = ifelse(lr_coef > 0, "Risk factor", "Protective factor")
-)
-fig_lr_coef <- ggplot(coef_df, aes(x = Feature, y = Coef, fill = Direction)) +
-  geom_col(alpha = 0.85) +
+) |>
+  mutate(Significant = P_Value < 0.05) 
+
+fig_lr_coef <- ggplot(coef_df, aes(x = Feature, y = Coef, fill = Direction, linetype = Significant)) +
+  geom_col(alpha = 0.85, color = "#1A2332", linewidth = 0.6) +
   geom_hline(yintercept = 0, colour = "#888888", linewidth = 0.7, linetype = "dashed") +
   scale_fill_manual(
     values = c("Risk factor" = "#2C5F8A", "Protective factor" = "#E8834E"),
     labels = c("Risk factor" = "Increases depression risk",
                "Protective factor" = "Decreases depression risk")
   ) +
+  scale_linetype_manual(values = c("TRUE" = "dashed", "FALSE" = "solid"), guide = "none") +
   coord_flip() +
   labs(title = "Logistic Regression — Standardised Coefficients",
-       subtitle = "Positive = increases risk | Negative = protective",
+       subtitle = "Dashed border = Statistically Significant (p < 0.05)",
        x = NULL, y = "Standardised Coefficient", fill = NULL) +
   project_theme +
   theme(
@@ -681,6 +689,7 @@ fig_lr_coef <- ggplot(coef_df, aes(x = Feature, y = Coef, fill = Direction)) +
     panel.grid.major.y = element_blank(),
     panel.grid.major.x = element_line(colour = "#eeeeee")
   )
+
 set.seed(42)
 rf_fit <- randomForest(
   Depression ~ .,
@@ -690,20 +699,24 @@ rf_fit <- randomForest(
 rf_imp_raw <- importance(rf_fit, type = 2)[, 1]
 rf_imp_pct <- rf_imp_raw / sum(rf_imp_raw) * 100
 names(rf_imp_pct) <- FEAT_LABELS
+
 imp_plot_df <- data.frame(
   Feature = names(rf_imp_pct),
   Importance = as.numeric(rf_imp_pct)
 ) |>
+  left_join(coef_df |> select(Feature, Significant), by = "Feature") |>
   arrange(Importance) |>
   mutate(Feature = factor(Feature, levels = Feature))
-fig_rf_imp <- ggplot(imp_plot_df, aes(x = Feature, y = Importance)) +
-  geom_col(fill = "#2C5F8A", alpha = 0.85) +
+
+fig_rf_imp <- ggplot(imp_plot_df, aes(x = Feature, y = Importance, linetype = Significant)) +
+  geom_col(fill = "#2C5F8A", alpha = 0.85, color = "#1A2332", linewidth = 0.6) +
   geom_text(aes(label = paste0(round(Importance, 1), "%")),
             hjust = -0.15, size = 2.5, colour = "#1A2332") +
+  scale_linetype_manual(values = c("TRUE" = "dashed", "FALSE" = "solid"), guide = "none") +
   coord_flip(clip = "off") +
   scale_y_continuous(limits = c(0, max(imp_plot_df$Importance) * 1.2)) +
   labs(title = "Random Forest — Feature Importance",
-       subtitle = "Percentage of total Gini importance",
+       subtitle = "Dashed border = Statistically Significant (based on LR)",
        x = NULL, y = "Feature Importance (%)") +
   project_theme +
   theme(
@@ -715,13 +728,54 @@ fig_rf_imp <- ggplot(imp_plot_df, aes(x = Feature, y = Importance)) +
     panel.grid.major.x = element_line(colour = "#eeeeee")
   )
 
-grid.arrange(fig_lr_coef, fig_rf_imp, ncol = 2)
+null_model <- glm(dep_binary ~ 1, data = sc, family = binomial)
+lrt_stat <- null_model$deviance - lr_fit$deviance
+df_diff <- null_model$df.residual - lr_fit$df.residual
+lr_model_pval <- pchisq(lrt_stat, df_diff, lower.tail = FALSE)
+
+rf_pred_train <- predict(rf_fit, students_model[, FEATURES])
+rf_conf_train <- confusionMatrix(rf_pred_train, students_model$Depression)
+rf_model_pval <- rf_conf_train$overall["AccuracyPValue"]
+
+model_sig_df <- data.frame(
+  Model = c("Logistic Regression", "Random Forest"),
+  P_Value = c(lr_model_pval, rf_model_pval)
+) |>
+  mutate(
+    Log_P = -log10(P_Value + 1e-300), 
+    Significant = P_Value < 0.05
+  )
+
+fig_model_sig <- ggplot(model_sig_df, aes(x = Model, y = Log_P, fill = Model, linetype = Significant)) +
+  geom_col(alpha = 0.85, color = "#1A2332", linewidth = 0.6, width = 0.5) +
+  geom_hline(yintercept = -log10(0.05), colour = "#E8834E", linetype = "dashed", linewidth = 1) +
+  scale_fill_manual(values = c("Logistic Regression" = "#2C5F8A", "Random Forest" = "#719BBF")) +
+  scale_linetype_manual(values = c("TRUE" = "dashed", "FALSE" = "solid"), guide = "none") +
+  geom_text(aes(label = paste("p <", format.pval(P_Value, eps = 0.001))), 
+            vjust = -0.8, size = 3, fontface = "bold", colour = "#1A2332") +
+  scale_y_continuous(limits = c(0, max(model_sig_df$Log_P) * 1.15)) +
+  labs(
+    title = "Overall Models Significance",
+    subtitle = "Bars above the dashed line are significant (p < 0.05)",
+    y = "-log10(p-value)", x = NULL
+  ) +
+  project_theme +
+  theme(
+    legend.position = "none",
+    plot.title = element_text(face = "bold", colour = "#1A2332", size = 9.5, hjust = 0.5),
+    plot.subtitle = element_text(colour = "#555555", size = 7, hjust = 0.5),
+    axis.title = element_text(size = 8),
+    axis.text  = element_text(size = 7.5),
+    panel.grid.major.x = element_blank()
+  )
+
+grid.arrange(fig_lr_coef, fig_rf_imp, fig_model_sig, ncol = 3, widths = c(1.2, 1.2, 0.8))
 ```
 
 ### 4. Limitations and Future Work
-One limitation of this project is that the dataset is observational, so we cannot prove that any factor causes depression. We can only identify associations between depression and variables such as academic pressure, financial stress, sleep duration, and study satisfaction. In addition, the dataset comes from Kaggle and may not fully represent all university students. It also does not include important institutional factors, such as university policies, access to mental-health services, academic workload, or student-support programs.
-With one additional month, we would improve the analysis by testing additional model specifications, checking the robustness of the results, and comparing models with and without variables that are very close to the depression outcome. We would also evaluate the robustness of our feature selection with stepwise regression, forward selection and backward eliminatio across multiple data subsets to confirm whether the same key indicators consistently emerge.
-With three additional months, we would extend the project by comparing universities and education systems across different countries. Many universities and researchers have published studies about student mental health in their own contexts, so future work could combine this literature with additional university-level data. This could help examine whether factors such as tuition costs, counseling services, exam structure, housing conditions, and support programs are related to different patterns of student depression. This would allow the analysis to move beyond individual student characteristics and also study broader institutional factors.
+One limitation of this project is that the dataset is observational, so we cannot prove that any factor causes depression. We can only identify associations between depression and variables such as academic pressure, financial stress, sleep duration, and study satisfaction. In addition, the dataset comes from Kaggle and may not fully represent all university students. It also does not include important institutional factors, such as university policies, access to mental health services, academic workload, or student support programs.
+With one additional month, we would improve the analysis by testing additional model specifications, checking the robustness of the results, and comparing models with and without variables that are very close to the depression outcome. We would also evaluate the robustness of our feature selection with stepwise regression, forward selection and backward elimination across multiple data subsets to confirm whether the same key indicators consistently emerge.
+With three additional months, we would extend the project by comparing universities and education systems across different countries. Many universities and researchers have published studies about student mental health in their own contexts, so future work could combine this literature with additional university level data. This could help examine whether factors such as tuition costs, counseling services, exam structure, housing conditions, and support programs are related to different patterns of student depression. This would allow the analysis to move beyond individual student characteristics and also study broader institutional factors.
 
 ## Appendix
 
