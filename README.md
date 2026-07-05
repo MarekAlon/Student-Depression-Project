@@ -70,6 +70,7 @@ The main variables used in the analysis are:
      "scales",
      "broom",
      "gridExtra",
+     "grid",
      "ggplot2"
    ))
    ```
